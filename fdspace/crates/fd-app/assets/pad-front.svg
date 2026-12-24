@@ -1,0 +1,41 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="12 14 736 512" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linejoin="round" stroke-linecap="round">
+  <path d="M112 88 C122 58 190 24 236 21 C262 22 285 30 298 37 L292 53 C220 55 160 62 112 88 Z" fill="{{ f.lb }}"></path>
+  <path d="M112 88 C122 58 190 24 236 21 C262 22 285 30 298 37 L292 53 C220 55 160 62 112 88 Z" transform="translate(760 0) scale(-1 1)" fill="{{ f.rb }}"></path>
+  <path d="M298 37 L304 30 H456 L462 37" fill="{{ plate }}"></path>
+  <path d="M112 92 C60 180 20 300 20 405 C20 480 58 519 110 518 C128 512 172 403 252 403 L508 403 C588 403 632 512 650 518 C702 519 740 480 740 405 C740 300 700 180 648 92 C600 62 540 56 500 55 L260 55 C220 56 160 62 112 92 Z" fill="{{ body }}"></path>
+  <!-- seams of the grip and LED strip -->
+  <g stroke-width="1.5" opacity="0.7">
+    <path d="M78 262 C66 316 59 366 58 414 C57 452 70 486 96 504"></path>
+    <path d="M78 262 C66 316 59 366 58 414 C57 452 70 486 96 504" transform="translate(760 0) scale(-1 1)"></path>
+    <path d="M140 452 C168 408 206 386 252 386 H508 C554 386 592 408 620 452"></path>
+    <circle cx="252" cy="214" r="9"></circle><path d="M247 214 H257"></path>
+    <circle cx="566" cy="318" r="9"></circle><path d="M561 318 H571"></path>
+  </g>
+  <!-- middle plate with View, Home, Menu and the screen -->
+  <path d="M256 56 L308 188 C313 200 320 206 333 206 H427 C440 206 447 200 452 188 L504 56" fill="{{ plate }}"></path>
+  <path d="M322 130 H438 L424 182 C422 188 419 191 412 191 H348 C341 191 338 188 336 182 Z" fill="{{ screen }}" stroke-width="2"></path>
+  <rect x="294" y="76" width="17" height="34" rx="8.5" transform="rotate(-22 302.5 93)" fill="{{ f.view }}" stroke-width="2"></rect>
+  <rect x="449" y="76" width="17" height="34" rx="8.5" transform="rotate(22 457.5 93)" fill="{{ f.menu }}" stroke-width="2"></rect>
+  <path d="M362 78 H398 L380 112 Z" fill="{{ f.home }}" stroke-width="2"></path>
+  <!-- sticks -->
+  <circle cx="184" cy="168" r="50" fill="{{ plate }}"></circle>
+  <circle cx="184" cy="168" r="33" fill="{{ f.l3 }}"></circle>
+  <circle cx="486" cy="302" r="50" fill="{{ plate }}"></circle>
+  <circle cx="486" cy="302" r="33" fill="{{ f.r3 }}"></circle>
+  <!-- D-pad: rounded diamond with a raised cross -->
+  <path d="M274 250 C290 250 326 286 326 302 C326 318 290 354 274 354 C258 354 222 318 222 302 C222 286 258 250 274 250 Z" fill="{{ plate }}"></path>
+  <g stroke-width="1.5">
+    <path d="M262 290 L262 264 C268 258 280 258 286 264 L286 290 L274 302 Z" fill="{{ f.up }}"></path>
+    <path d="M262 314 L262 340 C268 346 280 346 286 340 L286 314 L274 302 Z" fill="{{ f.down }}"></path>
+    <path d="M262 290 L236 290 C230 296 230 308 236 314 L262 314 L274 302 Z" fill="{{ f.left }}"></path>
+    <path d="M286 290 L312 290 C318 296 318 308 312 314 L286 314 L274 302 Z" fill="{{ f.right }}"></path>
+  </g>
+  <!-- A B X Y -->
+  <circle cx="578" cy="210" r="23" fill="{{ f.a }}"></circle>
+  <circle cx="622" cy="166" r="23" fill="{{ f.b }}"></circle>
+  <circle cx="534" cy="166" r="23" fill="{{ f.x }}"></circle>
+  <circle cx="578" cy="122" r="23" fill="{{ f.y }}"></circle>
+  <g stroke="none" font-size="23" text-anchor="middle" font-family="Geist, Segoe UI" font-weight="600">
+    <text x="578" y="218" fill="{{ c.a }}">A</text><text x="622" y="174" fill="{{ c.b }}">B</text><text x="534" y="174" fill="{{ c.x }}">X</text><text x="578" y="130" fill="{{ c.y }}">Y</text>
+  </g>
+</svg>

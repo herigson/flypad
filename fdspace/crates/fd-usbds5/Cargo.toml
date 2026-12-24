@@ -1,0 +1,22 @@
+[package]
+name = "fd-usbds5"
+description = "Complete virtual DualSense (HID + audio) through usbip-win2; based on DSZ (MIT)"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+
+[dependencies]
+windows-sys = { workspace = true, features = [
+    "Win32_Foundation",
+    "Win32_Security",
+    "Win32_Storage_FileSystem",
+    "Win32_System_IO",
+    "Win32_System_Threading",
+    "Win32_Devices_DeviceAndDriverInstallation",
+    "Win32_Media",
+    "Win32_System_Com",
+] }
+
+# Only for the test example.
+[dev-dependencies]
+hidapi.workspace = true

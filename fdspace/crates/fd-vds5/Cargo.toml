@@ -1,0 +1,11 @@
+[package]
+name = "fd-vds5"
+description = "Virtual DualSense through flydigimapclient.dll (virtual driver installed by Flydigi's app)"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+
+[dependencies]
+fd-proto.workspace = true
+anyhow.workspace = true
+libloading.workspace = true

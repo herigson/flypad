@@ -1,0 +1,23 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="12 14 736 512" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linejoin="round" stroke-linecap="round">
+  <!-- from the back, the controller's right side is on the left -->
+  <path d="M112 92 C60 180 20 300 20 405 C20 480 58 519 110 518 C128 512 172 403 252 403 L508 403 C588 403 632 512 650 518 C702 519 740 480 740 405 C740 300 700 180 648 92 C600 62 540 56 500 55 L260 55 C220 56 160 62 112 92 Z" fill="{{ body }}"></path>
+  <path d="M284 55 H476 M299 30 H461"></path>
+  <path d="M121 75 C122 60 190 24 236 21 C252 22 262 25 270 27"></path>
+  <path d="M121 75 C122 60 190 24 236 21 C252 22 262 25 270 27" transform="translate(760 0) scale(-1 1)"></path>
+  <path d="M116 92 L168 46 L196 45 C206 46 212 60 211 78 C210 92 202 98 190 99 L136 107 C126 106 118 100 116 92 Z" fill="{{ f.rt }}"></path>
+  <path d="M116 92 L168 46 L196 45 C206 46 212 60 211 78 C210 92 202 98 190 99 L136 107 C126 106 118 100 116 92 Z" transform="translate(760 0) scale(-1 1)" fill="{{ f.lt }}"></path>
+  <path d="M215 66 L211 50 L222 36 C228 28 236 27 245 27 L288 28 C296 34 299 42 299 54 L284 55 Z" fill="{{ f.top_right }}"></path>
+  <path d="M215 66 L211 50 L222 36 C228 28 236 27 245 27 L288 28 C296 34 299 42 299 54 L284 55 Z" transform="translate(760 0) scale(-1 1)" fill="{{ f.top_left }}"></path>
+  <path d="M163 304 L193 268 C195 266 198 266 201 267 L268 291 C272 293 272 297 272 300 V318 C272 323 270 326 265 326 L190 329 C186 329 184 328 182 326 L164 310 C162 308 162 306 163 304 Z" fill="{{ f.rear_right }}"></path>
+  <path d="M163 304 L193 268 C195 266 198 266 201 267 L268 291 C272 293 272 297 272 300 V318 C272 323 270 326 265 326 L190 329 C186 329 184 328 182 326 L164 310 C162 308 162 306 163 304 Z" transform="translate(760 0) scale(-1 1)" fill="{{ f.rear_left }}"></path>
+  <g stroke-width="1.5" opacity="0.7">
+    <path d="M172 106 C168 180 152 290 152 308 C152 320 195 375 222 406"></path>
+    <path d="M172 106 C168 180 152 290 152 308 C152 320 195 375 222 406" transform="translate(760 0) scale(-1 1)"></path>
+    <path d="M299 56 V139 C299 149 305 155 315 155 H445 C455 155 461 149 461 139 V56 M368 143 H392"></path>
+    <rect x="359" y="296" width="42" height="25" rx="8"></rect><rect x="379" y="298" width="11" height="21" rx="5.5"></rect>
+    <path d="M358 354 V363 M380 354 V363 M402 354 V363 M342 391 H368 M392 391 H418"></path>
+    <path d="M279 351 H285 V380 L282 390 L279 380 Z"></path><path d="M279 351 H285 V380 L282 390 L279 380 Z" transform="translate(760 0) scale(-1 1)"></path>
+  </g>
+  <!-- removable paddles: always drawn, the app can't tell whether they are attached -->
+  <g><path d="M294 366 L290 401 L250 400 C232 404 222 420 205 440 C200 446 194 446 189 443 C183 438 182 430 184 424 L206 385 C218 370 240 364 264 362 L290 362 C293 363 294 364 294 366 Z" fill="{{ f.paddle_right }}"></path><path d="M294 366 L290 401 L250 400 C232 404 222 420 205 440 C200 446 194 446 189 443 C183 438 182 430 184 424 L206 385 C218 370 240 364 264 362 L290 362 C293 363 294 364 294 366 Z" transform="translate(760 0) scale(-1 1)" fill="{{ f.paddle_left }}"></path></g>
+</svg>

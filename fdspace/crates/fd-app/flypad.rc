@@ -1,0 +1,26 @@
+// What Windows shows about flypad.exe: its icon and its name. build.rs passes the version.
+#pragma code_page(65001)
+
+// The window looks for the icon with this number.
+1 ICON "assets/flypad.ico"
+
+1 VERSIONINFO
+FILEVERSION VERSION_NUMBERS
+PRODUCTVERSION VERSION_NUMBERS
+BEGIN
+  BLOCK "StringFileInfo"
+  BEGIN
+    BLOCK "040904B0"
+    BEGIN
+      VALUE "FileDescription", "FlyPad"
+      VALUE "ProductName", "FlyPad"
+      VALUE "OriginalFilename", "flypad.exe"
+      VALUE "FileVersion", VERSION_TEXT
+      VALUE "ProductVersion", VERSION_TEXT
+    END
+  END
+  BLOCK "VarFileInfo"
+  BEGIN
+    VALUE "Translation", 0x0409, 0x04B0
+  END
+END

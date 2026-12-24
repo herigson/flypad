@@ -1,0 +1,15 @@
+[package]
+name = "fd-dsmode"
+description = "The DualSense Mode engine: virtual DualSense + adaptive triggers + vibration, for the Apex 5"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+
+[dependencies]
+fd-proto.workspace = true
+fd-hid.workspace = true
+fd-control.workspace = true
+fd-vds5.workspace = true
+fd-usbds5.workspace = true
+anyhow.workspace = true
+hidapi.workspace = true

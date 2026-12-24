@@ -1,0 +1,21 @@
+[package]
+name = "fd-control"
+description = "What can be done to an Apex 5: profiles, settings, switching and saving"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+
+[dependencies]
+fd-proto.workspace = true
+fd-hid.workspace = true
+anyhow.workspace = true
+hidapi.workspace = true
+# the screen's serial port
+windows-sys = { workspace = true, features = [
+    "Win32_Devices_Communication",
+    "Win32_Devices_DeviceAndDriverInstallation",
+    "Win32_Security",
+    "Win32_Storage_FileSystem",
+    "Win32_System_IO",
+    "Win32_System_Registry",
+] }

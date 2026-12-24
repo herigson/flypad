@@ -1,0 +1,8 @@
+[package]
+name = "fd-proto"
+description = "Builds and parses the HID packets of Flydigi devices (no I/O)"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+
+[dependencies]

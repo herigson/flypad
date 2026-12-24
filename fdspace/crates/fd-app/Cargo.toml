@@ -1,0 +1,34 @@
+[package]
+name = "fd-app"
+description = "FlyPad: the desktop app for the Apex 5 and the CD2 dock, no telemetry"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+
+[[bin]]
+name = "flypad"
+path = "src/main.rs"
+
+[dependencies]
+fd-proto.workspace = true
+fd-control.workspace = true
+fd-dsmode.workspace = true
+anyhow.workspace = true
+hidapi.workspace = true
+gpui.workspace = true
+gpui_platform.workspace = true
+image.workspace = true
+# tray, starting with Windows, one copy only and the animation preference
+windows-sys = { workspace = true, features = [
+    "Win32_Graphics_Gdi",
+    "Win32_Security",
+    "Win32_System_LibraryLoader",
+    "Win32_System_Registry",
+    "Win32_System_Threading",
+    "Win32_UI_Shell",
+    "Win32_UI_WindowsAndMessaging",
+] }
+
+# icon, name and version of the .exe (gpui already uses it for its manifest)
+[build-dependencies]
+embed-resource = "3"

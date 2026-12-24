@@ -1,0 +1,35 @@
+[workspace]
+resolver = "2"
+members = ["crates/fd-proto", "crates/fd-hid", "crates/fd-vds5", "crates/fd-usbds5", "crates/fd-control", "crates/fd-dsmode", "crates/fdctl", "crates/fdd", "crates/fd-app"]
+
+[workspace.package]
+version = "0.1.0"
+edition = "2021"
+license = "GPL-3.0-or-later"
+
+# External dependencies are all listed here, so that it is easy to see everything the project uses.
+# Rule: agree on a new dependency before adding it.
+[workspace.dependencies]
+fd-proto = { path = "crates/fd-proto" }
+fd-hid = { path = "crates/fd-hid" }
+fd-vds5 = { path = "crates/fd-vds5" }
+fd-usbds5 = { path = "crates/fd-usbds5" }
+fd-dsmode = { path = "crates/fd-dsmode" }
+fd-control = { path = "crates/fd-control" }
+anyhow = "1"
+clap = { version = "4", features = ["derive"] }
+# the pure Rust backend on Windows (no C to compile)
+hidapi = { version = "2.6", default-features = false, features = ["windows-native"] }
+# loads flydigimapclient.dll at run time
+libloading = "0.8"
+# lets fdd finish cleanly on Ctrl+C
+ctrlc = "3"
+# the Windows API: the usbip-win2 driver, audio, serial port, tray and registry
+windows-sys = "0.61"
+# The app's interface (fd-app): Zed's framework and its platform backend (DirectX on Windows).
+# The components are our own (DESIGN.md): gpui-component was left out because it brings a theme
+# and dependencies we don't use.
+gpui = "=0.3.0"
+gpui_platform = "=0.3.0"
+# Opens jpg, png and gif for the controller's screen (fd-app). gpui already brought it in.
+image = { version = "0.25", default-features = false, features = ["gif", "jpeg", "png"] }

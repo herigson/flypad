@@ -1,0 +1,11 @@
+[package]
+name = "fd-hid"
+description = "HID transport for Flydigi devices: discovery, report IDs and request/ack"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+
+[dependencies]
+fd-proto.workspace = true
+anyhow.workspace = true
+hidapi.workspace = true

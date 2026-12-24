@@ -1,0 +1,11 @@
+# Local study material, not ours to distribute
+/local/
+/extracted/
+/decompiled/
+# Profiles saved with `fdctl profiles --out`
+profile-dumps/
+# Installer build (release.yml)
+/build/
+/dist/
+# Export of the first design, only on the author's PC
+/design/telas.html

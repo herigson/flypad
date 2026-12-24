@@ -1,0 +1,15 @@
+[package]
+name = "fdctl"
+description = "Diagnostic command line for the Flydigi Apex 5 controller and the CD2 dock"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+
+[dependencies]
+fd-proto.workspace = true
+fd-hid.workspace = true
+fd-control.workspace = true
+fd-usbds5.workspace = true
+anyhow.workspace = true
+clap.workspace = true
+hidapi.workspace = true
