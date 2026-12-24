@@ -64,6 +64,12 @@ With the custom effect, `14` doesn't return the frames, so there is no way to re
 << 5A A5 14 0D 05 32 03 01 02 5F 83 FF 16 C7 84 A0    breathing, brightness 50, period 3, 2 colors
 ```
 
+## Showing the battery can make the controller blink
+
+With `19` on (show the battery while charging), an Apex 5 charging on the dock, almost full and with its profile's light off, lit up and went dark
+every 12 or 13 seconds, with no program running on the PC. It stopped as soon as `19` was turned off. While the PC kept asking the controller
+for its state, it didn't blink. Why is not known; the dock may be waking the controller to ask for its battery level.
+
 ## Not checked yet
 
 - Light sync with the controller away from the dock.
