@@ -1,6 +1,7 @@
 //! What went wrong, in no language: the app's state keeps this, and the page turns it into a sentence.
 
 use crate::i18n::tr;
+use crate::system::driver::Refused;
 use fd_control::screen::UploadError;
 use fd_control::{HidError, SaveCause};
 use fd_dsmode::DsError;
@@ -24,6 +25,11 @@ pub enum Problem {
     DsStopped,
     DsUnsupported(&'static str),
     DsUsbipMissing,
+    /// The person didn't let Windows install the driver.
+    DriverRefused,
+    Driver(String),
+    /// Windows couldn't be restarted.
+    Restart(String),
     /// No reply or another technical error; the detail goes as it came.
     NoReply(String),
 }
@@ -53,6 +59,11 @@ impl Problem {
             SaveCause::Backup(e) => Problem::Backup(format!("{e:#}")),
             SaveCause::Other(e) => Problem::from_error(e),
         }
+    }
+
+    /// Why the driver wasn't installed.
+    pub fn from_driver(e: &anyhow::Error) -> Problem {
+        if e.is::<Refused>() { Problem::DriverRefused } else { Problem::Driver(format!("{e:#}")) }
     }
 
     /// What stopped a picture upload.
@@ -96,6 +107,9 @@ impl Problem {
             Problem::DsStopped => s.problem_ds_stopped.into(),
             Problem::DsUnsupported(name) => (s.problem_ds_unsupported)(name),
             Problem::DsUsbipMissing => s.problem_ds_usbip.into(),
+            Problem::DriverRefused => s.problem_driver_refused.into(),
+            Problem::Driver(detail) => (s.problem_driver)(detail),
+            Problem::Restart(detail) => (s.problem_restart)(detail),
             Problem::NoReply(detail) => (s.problem_no_reply)(detail),
         }
     }

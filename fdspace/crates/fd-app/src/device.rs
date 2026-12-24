@@ -8,7 +8,7 @@
 use anyhow::Result;
 use fd_control::screen::Stage;
 use fd_control::{backup, Controller, Dock, DockState, FailureKind, Live, Present, SaveCause, SaveFailure, Saved};
-use fd_dsmode::{Config, DsMode, Session};
+use fd_dsmode::{Backend, Config, DsMode, Session};
 use fd_proto::model::{self, Card, Model};
 use fd_proto::controller::HeartbeatInfo;
 use fd_proto::dock::{LedConfig, Setting};
@@ -18,6 +18,7 @@ use fd_proto::profile::{self, Hand, Profile, Slots, SLOTS};
 use fd_proto::screen::Clip;
 use fd_proto::settings::{DeviceSettings, Toggle};
 use crate::i18n::tr;
+use crate::system::driver;
 use hidapi::HidApi;
 use fd_proto::profile::macros::Press;
 use std::sync::atomic::{AtomicBool, AtomicUsize, Ordering};
@@ -235,7 +236,14 @@ fn percent(stage: Stage, done: usize, total: usize) -> u8 {
 /// Turns DualSense Mode on, after the conversation in progress (if any) ends.
 pub fn start_ds_mode() -> Result<DsMode> {
     let _talk = exclusive();
-    DsMode::start(&HidApi::new()?, Config::default())
+    DsMode::start(&HidApi::new()?, Config { backend: Backend::Usbip, ..Config::default() })
+}
+
+/// Installs the driver of DualSense Mode. The USB devices stop for a moment, so nobody talks to the controller or the dock meanwhile.
+pub fn install_driver() -> Result<()> {
+    let _talk = exclusive();
+    let _dock = DOCK_TALK.lock();
+    driver::install()
 }
 
 /// Turns DualSense Mode off, after the conversation in progress (if any) ends.

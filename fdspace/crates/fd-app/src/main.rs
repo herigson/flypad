@@ -14,10 +14,12 @@ mod app;
 mod color;
 mod device;
 mod dock;
+mod driver;
 mod editing;
 mod editor;
 mod fonts;
 mod i18n;
+mod licenses;
 mod lights;
 mod live;
 mod names;
@@ -41,6 +43,15 @@ use system::{instance, startup};
 const NAME: &str = "FlyPad";
 
 fn main() {
+    if std::env::args().any(|arg| arg == system::driver::INSTALL) {
+        std::process::exit(match system::driver::install() {
+            Ok(()) => 0,
+            Err(e) => {
+                eprintln!("{e:#}");
+                1
+            }
+        });
+    }
     let in_tray = std::env::args().any(|arg| arg == startup::IN_TRAY);
     let Some(_only) = instance::claim() else {
         if !in_tray {

@@ -41,6 +41,8 @@ pub use tuning::{Tuning, HAPTICS_GAIN_MAX, KICK_MS_RANGE};
 pub use error::DsError;
 pub use session::Session;
 pub use virtual_pad::{Backend, PadKind};
+/// Is the usbip-win2 driver, which the complete virtual DualSense needs, installed and working?
+pub use fd_usbds5::available as driver_available;
 
 use anyhow::{bail, Context, Result};
 use fd_control::Controller;

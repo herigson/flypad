@@ -4,6 +4,7 @@
 
 use crate::app::{AppView, DsState, Link, Section};
 use crate::device::shown_name;
+use crate::driver::DriverState;
 use crate::i18n::tr;
 use crate::prefs::Prefs;
 use crate::system::tray::{self, Request};
@@ -42,7 +43,12 @@ pub fn start(prefs: Prefs, in_tray: bool, cx: &mut App) {
 fn answer(request: Request, view: &Entity<AppView>, cx: &mut App) {
     match request {
         Request::Open => open(view, cx),
-        Request::ToggleDualSense => view.update(cx, |view, cx| view.toggle_ds(cx)),
+        Request::ToggleDualSense => {
+            view.update(cx, |view, cx| view.toggle_ds(cx));
+            if view.read(cx).driver != DriverState::Ready {
+                open(view, cx);
+            }
+        }
         // `AppView`'s `on_app_quit` turns DualSense Mode off.
         Request::Quit => {
             tray::remove();
@@ -103,6 +109,6 @@ fn status(view: &AppView) -> tray::Status {
     tray::Status {
         controller: controller.or(untested).unwrap_or_else(|| tr().tray_offline.into()),
         dualsense: view.ds.is_on(),
-        can_toggle: view.ds.is_on() || view.can_start_ds(),
+        can_toggle: view.ds.is_on() || view.can_start_ds() || view.driver != DriverState::Ready,
     }
 }

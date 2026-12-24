@@ -3,17 +3,21 @@
 
 use crate::app::AppView;
 use crate::i18n::{self, tr, Lang};
+use crate::licenses;
 use crate::options::OptionState;
 use crate::prefs::Prefs;
 use crate::system::startup;
 use crate::theme::{Theme, ThemeMode, Typography};
-use crate::ui::components::{data_row, heading, kbd, note, segment, segmented, setting_row, switch_with_word, toggle};
+use crate::ui::components::{button, data_row, heading, kbd, note, segment, segmented, setting_row, switch_with_word, toggle, ButtonKind};
 use crate::ui::page::{page, panel, stack, Page};
 use fd_proto::settings::{self, DeviceSettings, Feature, Toggle};
 use gpui::{div, prelude::*, px, ClickEvent, Context, Div};
 
 pub fn render(view: &AppView, t: &Theme, at: &Page, cx: &mut Context<AppView>) -> Div {
-    let licenses = panel(t).gap(px(6.)).child(heading(tr().licenses, t)).child(note(tr().licenses_text, t));
+    let read = button("licenses", tr().licenses_open, ButtonKind::Normal, true, t).on_click(|_, _, _| licenses::open());
+    let licenses = panel(t).flex_row().items_center().justify_between().gap(px(24.)).child(
+        div().flex().flex_col().flex_1().min_w_0().gap(px(6.)).child(heading(tr().licenses, t)).child(note(tr().licenses_text, t)),
+    ).child(read);
     page(tr().settings, None, t).child(at.columns(device(view, t, cx), stack().child(app(view, t, cx)).child(shortcuts(t)).child(licenses)))
 }
 

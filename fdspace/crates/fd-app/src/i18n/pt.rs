@@ -198,6 +198,22 @@ pub static STRINGS: Strings = Strings {
     problem_ds_unsupported: |name| format!("O Modo DualSense foi feito e testado só para o Apex 5. O controle conectado é: {name}."),
     problem_ds_usbip: "O driver usbip-win2 não está instalado.",
 
+    driver_missing: "Falta o driver",
+    driver_missing_help: "O jogo passa a ver um DualSense: gatilhos adaptativos, vibração e haptics vão para o Apex 5. \
+                          Para isso, o Windows precisa do driver usbip-win2, que já vem no FlyPad.",
+    driver_missing_note: "O Windows pede permissão e precisa reiniciar no fim. Durante a instalação, todos os aparelhos USB param \
+                          por alguns segundos: não instale durante uma cópia de arquivos ou uma chamada. É só uma vez.",
+    driver_not_included: "Esta cópia do FlyPad foi compilada sem o driver. Instale você mesmo o usbip-win2 0.9.8.1 e abra esta tela de novo.",
+    driver_install: "Instalar driver",
+    driver_installing: "Instalando o driver…",
+    driver_installing_help: "Pode levar um minuto. Os aparelhos USB param por alguns segundos, inclusive o controle.",
+    driver_restart: "Reinicie o Windows",
+    driver_restart_help: "O driver foi instalado. Depois de reiniciar, ligue o Modo DualSense aqui.",
+    driver_restart_now: "Reiniciar agora",
+    driver_restart_unsaved: "Grave ou descarte suas alterações antes de reiniciar.",
+    problem_driver_refused: "O Windows não teve permissão para instalar. Nada foi alterado.",
+    problem_driver: |detail| format!("O driver não foi instalado ({detail})."),
+    problem_restart: |detail| format!("Não deu para reiniciar ({detail}). Reinicie pelo menu Iniciar."),
     ds_starting: "Ligando…",
     ds_stopping: "Desligando…",
     ds_failed: "Falhou",
@@ -320,7 +336,8 @@ pub static STRINGS: Strings = Strings {
     app_note: "Vale na hora e fica só neste PC.",
     backup_note: "Antes de cada gravação, o perfil como estava é guardado em %LOCALAPPDATA%\\FlyPad\\copias.",
     licenses: "Licenças",
-    licenses_text: "Fonte Geist: SIL Open Font License 1.1. GPUI: Apache-2.0.",
+    licenses_text: "O FlyPad é software livre (GPL-3.0). Ele inclui o driver usbip-win2, o GPUI, a fonte Geist e outras bibliotecas.",
+    licenses_open: "Ler",
 
     light_effects: ["Desligada", "Cor fixa", "Respiração", "Cores em sequência", "Arco-íris em fluxo", "Padrão de fábrica"],
     light_effect_other: "Do app original",

@@ -131,12 +131,13 @@ GPUI, following [`design/DESIGN.md`](../design/DESIGN.md).
 | `live` | Sticks, triggers and buttons live on the drawing, only while a page shows it and the window has the focus. Gives way to any other operation |
 | `preview` | Moves the previews of the light and the screen |
 | `picture`, `color` | Pure logic: opening and cropping pictures; colors as the page edits them |
+| `driver`, `licenses` | Installing the driver of DualSense Mode; showing the licenses. `build.rs` puts both files inside the program |
 | `names` | The names of the 4 profiles, kept on the PC so that they don't all have to be read |
 | `prefs` | Language and theme |
 | `problem` | What went wrong, without a language: library errors → a sentence in the current one |
 | `i18n` | One file per language with the same `Strings`; a missing sentence doesn't compile |
 | `theme`, `fonts` | Colors, text styles and fixed sizes; the Geist font |
-| `system` | What the app asks Windows for: tray, starting with Windows, one copy only, registry. All the app's `unsafe` is here |
+| `system` | What the app asks Windows for: tray, starting with Windows, one copy only, registry, installing the driver. All the app's `unsafe` is here |
 | `ui` | A file per page, the frame (`title_bar`, `sidebar`, `status_bar`, `page`, `profiles`) and the parts (`components`, `select`, `slider`, `curve`, `color`, `text_field`, `panel`, `icon`). `pad` draws the controller, with one file per model |
 
 Rules:

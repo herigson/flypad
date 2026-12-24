@@ -1,5 +1,5 @@
-# Writes one text file with the license of every library built into flypad.exe.
-#   third-party-licenses.ps1 -Out <file>
+# Writes one text file with the license of FlyPad and of everything built into it. The app shows it in Settings.
+#   licenses.ps1 -Out <file>
 param([Parameter(Mandatory)][string]$Out)
 $ErrorActionPreference = 'Stop'
 
@@ -29,9 +29,20 @@ $list = foreach ($p in $packages) {
 }
 
 $line = '=' * 80
-$parts = @('Libraries built into FlyPad, and their licenses.', '') + $list
+$root = "$PSScriptRoot/.."
+$parts = @("FlyPad. Source code: https://github.com/herigson/flypad", "")
+$own = [ordered]@{
+    "FlyPad" = "LICENSE"
+    "DSZ, on which the virtual DualSense is based" = "licenses/DSZ.txt"
+    "usbip-win2, the driver" = "licenses/usbip-win2.txt"
+    "Geist, the font" = "fdspace/crates/fd-app/assets/fonts/OFL.txt"
+}
+foreach ($name in $own.Keys) {
+    $parts += $line, $name, $line, "", ([IO.File]::ReadAllText((Resolve-Path "$root/$($own[$name])")) -replace "`r", "").Trim(), ""
+}
+$parts += $line, "Libraries", $line, "" + $list
 foreach ($entry in $texts.GetEnumerator()) {
     $parts += '', $line, (($entry.Value | Sort-Object -Unique) -join ', '), $line, '', $entry.Key
 }
-[IO.File]::WriteAllText($Out, ($parts -join "`r`n"), [Text.UTF8Encoding]::new($false))
+[IO.File]::WriteAllText($Out, (($parts -join "`n") -replace "`n", "`r`n"), [Text.UTF8Encoding]::new($false))
 "$(@($packages).Count) libraries, $($texts.Count) license texts"

@@ -33,6 +33,9 @@ Other projects do the same, and we learned from them:
 - **Haptics → vibration.** The peak of channels 3 and 4 in each audio block drives the left and right motors.
 - **Battery.** The level in the Apex's heartbeat goes in the report's status byte.
 - Versions: use **usbip-win2 0.9.8.1** and avoid 0.9.7.8. The layout of the IOCTL changes between versions.
+- Installing it: `system/driver.rs` in `fd-app` runs the official installer, which goes inside `FlyPad.exe`. Its exit code can't be trusted
+  (0.9.8.1 sometimes crashes with 0xC0000374 while closing, with everything installed), so FlyPad looks for the driver itself. The USB
+  hubs restart during the installation, and so do the devices on them. `FlyPad.exe --install-driver` does the same without a window.
 - HidHide isn't needed: there is no real DualSense to hide.
 
 To try it without a game: `cargo run -p fd-usbds5 --example smoke`. Plugging took 2 ms, and Windows sent audio blocks right away.

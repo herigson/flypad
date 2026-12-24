@@ -8,6 +8,7 @@
 
 use crate::color::Lamp;
 use crate::device::{self, DeviceSnapshot, Found, Untested};
+use crate::driver::DriverState;
 use crate::editor::{Draft, SaveState};
 use crate::i18n::{self, tr};
 use crate::dock::{DockLink, DockView};
@@ -208,6 +209,7 @@ pub struct AppView {
     pub names: Names,
     pub link: Link,
     pub ds: DsState,
+    pub driver: DriverState,
     /// Reading the 4 profiles (the controller's light changes during it).
     pub reading_all: bool,
     /// Asking for the battery and the active profile.
@@ -296,6 +298,7 @@ impl AppView {
             names: Names::load(),
             link: Link::Reading,
             ds: DsState::Off,
+            driver: DriverState::read(),
             reading_all: false,
             refreshing: false,
             draft: None,
@@ -387,11 +390,16 @@ impl AppView {
     }
 
     /// Nothing in progress, nor DualSense Mode.
-    fn is_free(&self) -> bool {
+    pub fn is_free(&self) -> bool {
         self.is_idle() && !self.ds.is_busy()
     }
 
-    /// No reading of the 4 profiles, switch, save, setting, recording or screen upload in progress.
+    /// Changes to the profile or to the dock's light that weren't saved.
+    pub fn has_unsaved(&self) -> bool {
+        self.draft.is_some() || self.dock.draft.is_some()
+    }
+
+    /// No reading of the 4 profiles, switch, save, setting, recording, screen upload or driver installation in progress.
     fn is_idle(&self) -> bool {
         !self.reading_all
             && self.save != SaveState::Saving
@@ -399,6 +407,7 @@ impl AppView {
             && self.switching.is_none()
             && self.capture.is_none()
             && !self.screen.is_sending()
+            && self.driver != DriverState::Installing
     }
 
     /// What the presence watch found (every 1.5 s).
@@ -489,6 +498,9 @@ impl AppView {
         if section == Section::Dock && self.dock.link != DockLink::Absent {
             self.read_dock(cx);
         }
+        if section == Section::DsMode {
+            self.check_driver();
+        }
         cx.notify();
     }
 
@@ -566,9 +578,10 @@ impl AppView {
         .detach();
     }
 
-    /// Turns DualSense Mode on or off (click or Ctrl+D). Never called on its own.
+    /// Turns DualSense Mode on or off (click or Ctrl+D). Never called on its own. Without its driver, shows how to get it.
     pub fn toggle_ds(&mut self, cx: &mut Context<Self>) {
         match &self.ds {
+            DsState::Off | DsState::Failed(_) if self.driver != DriverState::Ready => self.go(Section::DsMode, cx),
             DsState::Off | DsState::Failed(_) => self.start_ds(cx),
             DsState::On(_) => self.stop_ds(None, cx),
             DsState::Starting | DsState::Stopping => {}
@@ -577,7 +590,7 @@ impl AppView {
 
     /// Can DualSense Mode be turned on now? (turning it off is always possible)
     pub fn can_start_ds(&self) -> bool {
-        self.can_talk() && matches!(self.ds, DsState::Off | DsState::Failed(_))
+        self.can_talk() && self.driver == DriverState::Ready && matches!(self.ds, DsState::Off | DsState::Failed(_))
     }
 
     fn start_ds(&mut self, cx: &mut Context<Self>) {
@@ -594,7 +607,10 @@ impl AppView {
                         this.ds = DsState::On(Box::new(mode));
                         this.start_ticker(cx);
                     }
-                    Err(e) => this.ds = DsState::Failed(Problem::from_error(&e)),
+                    Err(e) => {
+                        this.ds = DsState::Failed(Problem::from_error(&e));
+                        this.check_driver();
+                    }
                 }
                 cx.notify();
             });

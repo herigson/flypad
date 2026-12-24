@@ -32,7 +32,7 @@ FlyPad is a small Windows app that manages a Flydigi controller without Flydigi 
 
 |  | FlyPad | Flydigi Space Station 4.2 |
 |---|---|---|
-| Size on disk | 18 MB, a single `.exe` | 666 MB |
+| Size on disk | 45 MB, a single `.exe` with the DualSense driver inside | 666 MB |
 | In the background | Nothing. The app can stay in the tray if you want | A Windows service that starts with the PC |
 | Internet | Never connects | Used for account, cloud and usage data |
 
@@ -79,8 +79,8 @@ It only turns on when you ask, and quitting the app turns it off.
 **What you need**
 
 1. The open-source driver [usbip-win2](https://github.com/vadimgrn/usbip-win2), which creates the virtual USB port the DualSense is
-   plugged into. The FlyPad installer includes it; if you use the `.zip`, install version **0.9.8.1** yourself and restart. Avoid
-   version 0.9.7.8.
+   plugged into. It comes inside FlyPad: click **Install driver** on the DualSense Mode page and restart Windows, only once. During the
+   installation, all USB devices stop for a few seconds.
 2. For Steam games, turn off **Steam Input** for PlayStation controllers in that game. Otherwise Steam converts the DualSense and
    the trigger effects never arrive.
 3. Turn on DualSense Mode **before** starting the game.
@@ -104,16 +104,13 @@ reports about other games are welcome.
 
 ## Getting started
 
-Download from [Releases](../../releases):
+Download **`FlyPad.exe`** from [Releases](../../releases), put it where you like and open it. There is nothing to install.
 
-- **`FlyPad-Setup-….exe`**, the installer. It can also install the usbip-win2 driver that [DualSense Mode](#dualsense-mode) needs.
-- **`FlyPad-….zip`**, just the program. Extract it anywhere and open `flypad.exe`.
+It isn't signed, so Windows may say it doesn't recognize it. Each version is built by GitHub from the code published here, and the
+release page shows the file's SHA-256.
 
-Neither is signed, so Windows may say it doesn't recognize them. Each version is built by GitHub from the code published here,
-and `SHA256SUMS.txt` lets you check your download.
-
-Removing FlyPad keeps your profiles, which are in the controller, and the driver, which has its own entry in Windows'
-Installed apps (*USBip*).
+To remove FlyPad, turn off "Start with Windows" if you use it, quit from the tray and delete the file. Your profiles are in the
+controller. The driver, if you installed it, has its own entry in Windows' Installed apps (*USBip*).
 
 If Flydigi Space Station is installed, stop its service first, or both apps will talk to the controller at the same time. In a
 Command Prompt opened as administrator:
@@ -138,6 +135,9 @@ cd fdspace
 cargo build --release
 .\target\release\flypad.exe
 ```
+
+A copy built this way doesn't have the driver inside: install [usbip-win2 0.9.8.1](https://github.com/vadimgrn/usbip-win2/releases) yourself,
+or give the path of its installer in `FLYPAD_DRIVER_SETUP` when building. Avoid version 0.9.7.8.
 
 ## Contributing
 

@@ -218,6 +218,7 @@ The draft and what is saved in the controller are two copies; the difference bet
 
 | State | Behavior |
 |---|---|
+| Driver needed | In place of the switch, the button that installs it, and a warning about the USB devices and the restart. Then "Restart Windows", with its button |
 | Off | Always, when the app opens |
 | Turning on, turning off | Says so; the switch waits |
 | On | "on" in `accent` in the menu; the page shows the readings and what was sent to the game |

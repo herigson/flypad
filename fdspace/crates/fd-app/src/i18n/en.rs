@@ -198,6 +198,22 @@ pub static STRINGS: Strings = Strings {
     problem_ds_unsupported: |name| format!("DualSense Mode was only made for and tested on the Apex 5. The connected controller is: {name}."),
     problem_ds_usbip: "The usbip-win2 driver isn't installed.",
 
+    driver_missing: "Driver needed",
+    driver_missing_help: "Games will see a DualSense: adaptive triggers, vibration and haptics go to the Apex 5. \
+                          For that, Windows needs the usbip-win2 driver, which comes with FlyPad.",
+    driver_missing_note: "Windows asks for permission and has to restart at the end. During the installation, all USB devices \
+                          stop for a few seconds: don't do it while copying files or in a call. It's only once.",
+    driver_not_included: "This copy of FlyPad was built without the driver. Install usbip-win2 0.9.8.1 yourself and open this page again.",
+    driver_install: "Install driver",
+    driver_installing: "Installing the driver…",
+    driver_installing_help: "It can take a minute. USB devices stop for a few seconds, the controller included.",
+    driver_restart: "Restart Windows",
+    driver_restart_help: "The driver is installed. After restarting, turn on DualSense Mode here.",
+    driver_restart_now: "Restart now",
+    driver_restart_unsaved: "Save or discard your changes before restarting.",
+    problem_driver_refused: "Windows didn't get permission to install. Nothing was changed.",
+    problem_driver: |detail| format!("The driver wasn't installed ({detail})."),
+    problem_restart: |detail| format!("Couldn't restart ({detail}). Restart from the Start menu."),
     ds_starting: "Turning on…",
     ds_stopping: "Turning off…",
     ds_failed: "Failed",
@@ -320,7 +336,8 @@ pub static STRINGS: Strings = Strings {
     app_note: "Applied right away and kept only on this PC.",
     backup_note: "Before each save, the profile as it was is copied to %LOCALAPPDATA%\\FlyPad\\copias.",
     licenses: "Licenses",
-    licenses_text: "Geist font: SIL Open Font License 1.1. GPUI: Apache-2.0.",
+    licenses_text: "FlyPad is free software (GPL-3.0). It includes the usbip-win2 driver, GPUI, the Geist font and other libraries.",
+    licenses_open: "Read them",
 
     light_effects: ["Off", "Solid color", "Breathing", "Color cycle", "Rainbow flow", "Factory default"],
     light_effect_other: "From the original app",

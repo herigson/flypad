@@ -249,6 +249,21 @@ pub struct Strings {
     pub problem_ds_usbip: &'static str,
 
     // DualSense Mode
+    pub driver_missing: &'static str,
+    pub driver_missing_help: &'static str,
+    pub driver_missing_note: &'static str,
+    /// This build doesn't have the driver inside.
+    pub driver_not_included: &'static str,
+    pub driver_install: &'static str,
+    pub driver_installing: &'static str,
+    pub driver_installing_help: &'static str,
+    pub driver_restart: &'static str,
+    pub driver_restart_help: &'static str,
+    pub driver_restart_now: &'static str,
+    pub driver_restart_unsaved: &'static str,
+    pub problem_driver_refused: &'static str,
+    pub problem_driver: fn(detail: &str) -> String,
+    pub problem_restart: fn(detail: &str) -> String,
     pub ds_starting: &'static str,
     pub ds_stopping: &'static str,
     pub ds_failed: &'static str,
@@ -381,6 +396,7 @@ pub struct Strings {
     pub backup_note: &'static str,
     pub licenses: &'static str,
     pub licenses_text: &'static str,
+    pub licenses_open: &'static str,
 
     // Lights
     /// In the order of the controller light's `Effect::CHOICES`.

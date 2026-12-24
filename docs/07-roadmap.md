@@ -31,7 +31,7 @@ fails ([profile format](12-profile-format.md)).
 - Dock: turning off with the PC, and light sync with the controller away from it.
 - Which paddle is M3 and which is M4: needs them attached (`fdctl watch`, bits 0x10 and 0x20 of `d13`).
 - Whether the controller loses a change that was sent but not stored when it turns off.
-- The installer on a PC that doesn't have the usbip-win2 driver yet.
+- Installing the driver from the app on an ordinary PC, restarting and playing. GitHub's machine only checks that it installs.
 
 ## Next
 
@@ -58,6 +58,6 @@ Also: the dock's custom effect, drawn frame by frame on its 162 LEDs.
 
 ## Making a release
 
-Pushing a tag such as `v0.1.0` makes GitHub build the installer and the `.zip` and leave them in a draft release. "Run workflow" on the *Release*
-workflow is a rehearsal: it builds the same files without creating a version. Never publish an `.exe` built on your own PC: the paths inside it
+Pushing a tag such as `v0.1.0` makes GitHub build `FlyPad.exe`, with the driver and the licenses inside, and leave it in a draft release. "Run
+workflow" on the *Release* workflow is a rehearsal: it builds the same file without creating a version. Never publish an `.exe` built on your own PC: the paths inside it
 include your Windows user name.

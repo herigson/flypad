@@ -1,7 +1,8 @@
 //! What the app asks Windows for on its own, outside gpui: the tray icon, starting with
-//! Windows, one copy of the app only, the factory picture Space Station installs and the animation
-//! preference. All of the app's `unsafe` is here.
+//! Windows, one copy of the app only, the driver of DualSense Mode, the factory picture Space Station installs and the
+//! animation preference. All of the app's `unsafe` is here.
 
+pub mod driver;
 pub mod instance;
 mod registry;
 pub mod space_station;

@@ -6,10 +6,13 @@
 //! shown here.
 
 use crate::app::{AppView, DsState, Link};
+use crate::driver::DriverState;
 use crate::editor;
 use crate::i18n::tr;
+use crate::problem::Problem;
+use crate::system::driver::is_included;
 use crate::theme::{Theme, Typography};
-use crate::ui::components::{data_row, heading, note, toggle};
+use crate::ui::components::{button, data_row, heading, note, toggle, ButtonKind};
 use crate::ui::page::{page, panel, stack, Page};
 use crate::ui::{capitalized, decimal};
 use fd_dsmode::{DsMode, PadKind};
@@ -17,11 +20,44 @@ use gpui::{div, prelude::*, px, ClickEvent, Context, Div};
 
 pub fn render(view: &AppView, t: &Theme, at: &Page, cx: &mut Context<AppView>) -> Div {
     let steam = panel(t).gap(px(8.)).child(heading("Steam", t)).child(note(tr().ds_steam, t));
-    let screen = page(tr().ds_mode, None, t).child(state(view, t, cx));
+    let ready = view.driver == DriverState::Ready || view.ds.is_busy() || matches!(view.link, Link::Untested(_));
+    let screen = page(tr().ds_mode, None, t).child(if ready { state(view, t, cx) } else { driver(view, t, cx) });
     match &view.ds {
         DsState::On(mode) => screen.child(at.columns(now(mode, t), stack().child(tuning(mode, t)).child(steam))),
         _ => screen.child(at.columns(defaults(t), steam)),
     }
+}
+
+/// In place of the switch, which wouldn't work: installing the driver, and then restarting Windows.
+fn driver(view: &AppView, t: &Theme, cx: &mut Context<AppView>) -> Div {
+    let install = |label| {
+        let enabled = view.can_install_driver();
+        button("install-driver", label, ButtonKind::Primary, enabled, t)
+            .when(enabled, |b| b.on_click(cx.listener(|this, _: &ClickEvent, _, cx| this.install_driver(cx))))
+    };
+    let missing = (tr().driver_missing, tr().driver_missing_help, Some(tr().driver_missing_note));
+    let ((title, help, about), action, problem) = match &view.driver {
+        _ if !is_included() && !matches!(view.driver, DriverState::NeedsRestart(_)) => {
+            ((tr().driver_missing, tr().driver_not_included, None), None, None)
+        }
+        DriverState::Installing => ((tr().driver_installing, tr().driver_installing_help, None), None, None),
+        DriverState::Failed(why) => (missing, Some(install(tr().try_again)), Some(why.text())),
+        DriverState::NeedsRestart(problem) => {
+            let enabled = !view.has_unsaved();
+            let restart = button("restart", tr().driver_restart_now, ButtonKind::Normal, enabled, t)
+                .when(enabled, |b| b.on_click(cx.listener(|this, _: &ClickEvent, _, cx| this.restart_windows(cx))));
+            let about = (!enabled).then_some(tr().driver_restart_unsaved);
+            ((tr().driver_restart, tr().driver_restart_help, about), Some(restart), problem.as_ref().map(Problem::text))
+        }
+        DriverState::Missing | DriverState::Ready => (missing, Some(install(tr().driver_install)), None),
+    };
+    panel(t)
+        .py(px(20.))
+        .gap(px(8.))
+        .child(div().flex().items_center().justify_between().child(div().ts_section().text_color(t.text).child(title)).children(action))
+        .child(div().max_w(px(680.)).ts_body().text_color(t.text_muted).child(help))
+        .when_some(problem, |d, why| d.child(div().ts_body().text_color(t.error).child(why)))
+        .when_some(about, |d, about| d.child(note(about, t).max_w(px(680.))))
 }
 
 /// The switch, with the state in a word.
