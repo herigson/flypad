@@ -58,6 +58,6 @@ Also: the dock's custom effect, drawn frame by frame on its 162 LEDs.
 
 ## Making a release
 
-Pushing a tag such as `v0.1.0` makes GitHub build `FlyPad.exe`, with the driver and the licenses inside, and leave it in a draft release. "Run
+Pushing a tag such as `v0.1.0` makes GitHub build `FlyPad-Setup.exe` and leave it in a draft release. "Run
 workflow" on the *Release* workflow is a rehearsal: it builds the same file without creating a version. Never publish an `.exe` built on your own PC: the paths inside it
 include your Windows user name.

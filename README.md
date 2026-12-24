@@ -32,7 +32,7 @@ FlyPad is a small Windows app that manages a Flydigi controller without Flydigi 
 
 |  | FlyPad | Flydigi Space Station 4.2 |
 |---|---|---|
-| Size on disk | 45 MB, a single `.exe` with the DualSense driver inside | 666 MB |
+| Size on disk | 45 MB, with the DualSense driver inside | 666 MB |
 | In the background | Nothing. The app can stay in the tray if you want | A Windows service that starts with the PC |
 | Internet | Never connects | Used for account, cloud and usage data |
 
@@ -104,13 +104,14 @@ reports about other games are welcome.
 
 ## Getting started
 
-Download **`FlyPad.exe`** from [Releases](../../releases), put it where you like and open it. There is nothing to install.
+Download **`FlyPad-Setup.exe`** from [Releases](../../releases) and open it. It installs FlyPad for your Windows user, without asking for an
+administrator. To update, open the new version's installer.
 
 It isn't signed, so Windows may say it doesn't recognize it. Each version is built by GitHub from the code published here, and the
 release page shows the file's SHA-256.
 
-To remove FlyPad, turn off "Start with Windows" if you use it, quit from the tray and delete the file. Your profiles are in the
-controller. The driver, if you installed it, has its own entry in Windows' Installed apps (*USBip*).
+To remove FlyPad, use Windows' Installed apps. Your profiles stay, because they are in the controller. The driver, if you installed it, has its
+own entry there (*USBip*).
 
 If Flydigi Space Station is installed, stop its service first, or both apps will talk to the controller at the same time. In a
 Command Prompt opened as administrator:
