@@ -64,8 +64,8 @@ With raw mode on, the controller sends `5A A5 EF ...` packets, 31 bytes, 250 to 
 | `d[13]` | `04` M1 (back right), `08` M2 (back left), `10` M3, `20` M4 (paddles), `40` M5 (top left), `80` M6 (top right) |
 | `d[14]` | `08` Home |
 | `d[15]`, `d[16]` | left and right triggers, 0–255 |
-| `d[17..22]` | gyroscope, 3 × i16: `[0]` forward/back, `[1]` sideways, `[2]` like a steering wheel |
-| `d[23..28]` | accelerometer, 3 × i16: 4096 ≈ 1 g |
+| `d[17..22]` | gyroscope, 3 × i16: `[0]` pitch (+ pointing up), `[1]` roll (+ leaning right), `[2]` yaw (+ turning left) |
+| `d[23..28]` | accelerometer, 3 × i16: 4096 ≈ 1 g; `[0]` + leaning left, `[1]` + pointing up, `[2]` + resting on a table |
 
 - The bit number of each button in `d[11..14]` is also its id in the profile (A = 4, RB = 11, M1 = 18…).
 - **These are the physical buttons.** The profile's remapping, dead zones, turbo and macros aren't applied: a program that uses raw

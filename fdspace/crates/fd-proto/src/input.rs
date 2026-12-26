@@ -58,9 +58,9 @@ pub struct RawInput {
     /// Analog triggers, 0-255.
     pub lt: u8,
     pub rt: u8,
-    /// Gyro: `[0]` forward/back (pitch), `[1]` sideways, `[2]` steering wheel. ~±8192 at most.
+    /// Gyro: `[0]` pitch (+ pointing up), `[1]` roll (+ leaning right), `[2]` yaw (+ turning left). ~±8192 at most.
     pub gyro: [i16; 3],
-    /// Accelerometer: 4096 ≈ 1 g. Resting on a table: Z ≈ +4096.
+    /// Accelerometer, 4096 ≈ 1 g: `[0]` + leaning left, `[1]` + pointing up, `[2]` + resting on a table.
     pub accel: [i16; 3],
 }
 

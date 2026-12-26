@@ -27,6 +27,8 @@ fails ([profile format](12-profile-format.md)).
 - Sticks: a negative center. Triggers: active travel in the normal mode, and the modes other than racing.
 - Restoring a copy and saving it.
 - Gyroscope: sensitivity, compensation, and whether the second button works together with the first or in its place.
+- Motion in DualSense Mode: directions and gravity match a real DualSense. Turning seems 4 to 7% faster than it should; measure it with
+  several full turns. Not tried yet in a game with gyro aiming.
 - Lights: the reaction to vibration.
 - Dock: turning off with the PC, and light sync with the controller away from it.
 - Which paddle is M3 and which is M4: needs them attached (`fdctl watch`, bits 0x10 and 0x20 of `d13`).

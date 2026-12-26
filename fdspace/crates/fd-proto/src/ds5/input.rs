@@ -107,12 +107,6 @@ pub fn to_ds5(r: &RawInput, extra: &ExtraMapping) -> Ds5Input {
             }
         }
     }
-    // Motion order: gyro[0], gyro[2], gyro[1], accel[0], accel[2], accel[1]
-    let m = [r.gyro[0], r.gyro[2], r.gyro[1], r.accel[0], r.accel[2], r.accel[1]];
-    let mut motion = [0u8; 12];
-    for (i, v) in m.iter().enumerate() {
-        motion[i * 2..i * 2 + 2].copy_from_slice(&v.to_le_bytes());
-    }
     Ds5Input {
         lx: axis(r.lx, false),
         ly: axis(r.ly, true),
@@ -123,8 +117,22 @@ pub fn to_ds5(r: &RawInput, extra: &ExtraMapping) -> Ds5Input {
         buttons1: b1,
         buttons2: b2,
         special: sp,
-        motion,
+        motion: motion(r),
     }
+}
+
+/// Motion in the DualSense's axes: X to the right, Y up, Z towards the player. The Apex's axis for Z
+/// points the other way, and 1 g is 4096 on the Apex and 8192 on the DualSense.
+/// Compared with a real DualSense making the same movements (docs/10-virtual-dualsense.md).
+fn motion(r: &RawInput) -> [u8; 12] {
+    let [pitch, roll, yaw] = r.gyro;
+    let [x, z, y] = r.accel.map(|v| v.saturating_mul(2));
+    let values = [pitch, yaw, roll.saturating_neg(), x, y, z.saturating_neg()];
+    let mut bytes = [0u8; 12];
+    for (to, v) in bytes.chunks_exact_mut(2).zip(values) {
+        to.copy_from_slice(&v.to_le_bytes());
+    }
+    bytes
 }
 
 
@@ -153,4 +161,20 @@ mod tests {
         assert_eq!(to_ds5(&r, &m).buttons1 & 0x0F, 8);
     }
 
+    /// What a real DualSense does: resting on a table, Y = +1 g; leaning left, X = +1 g and the roll
+    /// is positive; pointing up, Z = -1 g and the pitch is positive.
+    #[test]
+    fn motion_like_a_real_dualsense() {
+        const G: i16 = 8192;
+        let of = |gyro, accel| {
+            let m = to_ds5(&RawInput { gyro, accel, ..Default::default() }, &ExtraMapping::default()).motion;
+            [0, 1, 2, 3, 4, 5].map(|i| i16::from_le_bytes([m[2 * i], m[2 * i + 1]]))
+        };
+        assert_eq!(of([0, 0, 0], [0, 0, 4096]), [0, 0, 0, 0, G, 0]);
+        assert_eq!(of([0, 0, 900], [0, 0, 4096]), [0, 900, 0, 0, G, 0]); // turning left
+        assert_eq!(of([0, -900, 0], [4096, 0, 0]), [0, 0, 900, G, 0, 0]); // leaning left
+        assert_eq!(of([900, 0, 0], [0, 4096, 0]), [900, 0, 0, 0, 0, -G]); // pointing up
+        // The extremes stop at the limit instead of wrapping around.
+        assert_eq!(of([0, i16::MIN, 0], [i16::MIN; 3]), [0, 0, i16::MAX, i16::MIN, i16::MIN, i16::MAX]);
+    }
 }

@@ -31,6 +31,9 @@ Other projects do the same, and we learned from them:
   again every 8 ms), interrupt OUT (output report 0x02: triggers, rumble, LEDs) and **isochronous OUT** (audio: 4 channels, 48 kHz, i16;
   channels 3 and 4 are the haptics).
 - **Haptics → vibration.** The peak of channels 3 and 4 in each audio block drives the left and right motors.
+- **Motion.** The Apex's gyroscope and accelerometer, turned into the DualSense's axes. Checked against a real DualSense making the same movements
+  (`cargo run -p fd-usbds5 --example motion`, with `--real` for the real one): the third axis points the other way, and 1 g is 8192 on the
+  DualSense and 4096 on the Apex. Version 0.1.0 had both wrong.
 - **Battery.** The level in the Apex's heartbeat goes in the report's status byte.
 - Versions: use **usbip-win2 0.9.8.1** and avoid 0.9.7.8. The layout of the IOCTL changes between versions.
 - Installing it: `system/driver.rs` in `fd-app` runs the official installer, which goes inside `flypad.exe`. Its exit code can't be trusted
