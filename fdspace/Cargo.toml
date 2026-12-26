@@ -3,7 +3,7 @@ resolver = "2"
 members = ["crates/fd-proto", "crates/fd-hid", "crates/fd-vds5", "crates/fd-usbds5", "crates/fd-control", "crates/fd-dsmode", "crates/fdctl", "crates/fdd", "crates/fd-app"]
 
 [workspace.package]
-version = "0.1.0"
+version = "0.1.1"
 edition = "2021"
 license = "GPL-3.0-or-later"
 

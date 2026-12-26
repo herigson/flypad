@@ -1208,7 +1208,7 @@ checksum = "caf1079563223d5d59d83c85886a56e586cfd5c1a26292e971a0fa266531ac5a"
 
 [[package]]
 name = "fd-app"
-version = "0.1.0"
+version = "0.1.1"
 dependencies = [
  "anyhow",
  "embed-resource",
@@ -1224,7 +1224,7 @@ dependencies = [
 
 [[package]]
 name = "fd-control"
-version = "0.1.0"
+version = "0.1.1"
 dependencies = [
  "anyhow",
  "fd-hid",
@@ -1235,7 +1235,7 @@ dependencies = [
 
 [[package]]
 name = "fd-dsmode"
-version = "0.1.0"
+version = "0.1.1"
 dependencies = [
  "anyhow",
  "fd-control",
@@ -1248,7 +1248,7 @@ dependencies = [
 
 [[package]]
 name = "fd-hid"
-version = "0.1.0"
+version = "0.1.1"
 dependencies = [
  "anyhow",
  "fd-proto",
@@ -1257,11 +1257,11 @@ dependencies = [
 
 [[package]]
 name = "fd-proto"
-version = "0.1.0"
+version = "0.1.1"
 
 [[package]]
 name = "fd-usbds5"
-version = "0.1.0"
+version = "0.1.1"
 dependencies = [
  "hidapi",
  "windows-sys 0.61.2",
@@ -1269,7 +1269,7 @@ dependencies = [
 
 [[package]]
 name = "fd-vds5"
-version = "0.1.0"
+version = "0.1.1"
 dependencies = [
  "anyhow",
  "fd-proto",
@@ -1278,7 +1278,7 @@ dependencies = [
 
 [[package]]
 name = "fdctl"
-version = "0.1.0"
+version = "0.1.1"
 dependencies = [
  "anyhow",
  "clap",
@@ -1291,7 +1291,7 @@ dependencies = [
 
 [[package]]
 name = "fdd"
-version = "0.1.0"
+version = "0.1.1"
 dependencies = [
  "anyhow",
  "clap",
